@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fornecedora Faumar | Materiais de Construção em São Gonçalo</title>
+    <!-- Fonte Google Roboto -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome para Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- RESETS E VARIÁVEIS --- */
+        :root {
+            --primary: #0F2C59;       /* Azul Escuro Profissional */
+            --secondary: #FF6B00;     /* Laranja Construção/Destaque */
+            --light-bg: #F8F9FA;      /* Fundo Leve */
+            --dark-text: #2B2D42;     /* Texto Escuro */
+            --light-text: #FFFFFF;    /* Texto Claro */
+            --gray-text: #6C757D;     /* Texto Secundário */
+            --shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: var(--dark-text);
+            background-color: #FFF;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- HEADER & NAVEGAÇÃO --- */
+        header {
+            background-color: #FFF;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            color: var(--secondary);
+        }
+
+        .logo-text h1 {
+            font-size: 1.4rem;
+            color: var(--primary);
+            font-weight: 700;
+            line-height: 1.1;
+        }
+
+        .logo-text span {
+            font-size: 0.75rem;
+            color: var(--gray-text);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            color: var(--dark-text);
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+
+        .btn-header {
+            background-color: var(--secondary);
+            color: var(--light-text);
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: 500;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .btn-header:hover {
+            background-color: #e05e00;
+            transform: translateY(-2px);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background: linear-gradient(135deg, rgba(15, 44, 89, 0.95), rgba(15, 44, 89, 0.8)), url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
+            color: var(--light-text);
+            padding: 100px 0 120px;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .badge-years {
+            background-color: var(--secondary);
+            color: var(--light-text);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .hero h2 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary);
+            color: var(--light-text);
+            padding: 14px 28px;
+            border-radius: 5px;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: #e05e00;
+        }
+
+        .btn-secondary {
+            border: 2px solid var(--light-text);
+            color: var(--light-text);
+            padding: 12px 26px;
+            border-radius: 5px;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--light-text);
+            color: var(--primary);
+        }
+
+        /* --- SERVIÇOS E PRODUTOS (NO TOPO) --- */
+        .services {
+            margin-top: -60px;
+            position: relative;
+            z-index: 10;
+            padding-bottom: 80px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .service-card {
+            background-color: #FFF;
+            padding: 30px 20px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 4px solid var(--secondary);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+        }
+
+        .service-card .icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .service-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .service-card p {
+            font-size: 0.95rem;
+            color: var(--gray-text);
+        }
+
+        /* --- SOBRE A EMPRESA --- */
+        .about {
+            padding: 60px 0 80px;
+            background-color: var(--light-bg);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .about-text p {
+            margin-bottom: 15px;
+            color: var(--gray-text);
+        }
+
+        .about-features {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .about-features li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+        }
+
+        .about-features li i {
+            color: var(--secondary);
+        }
+
+        .about-box {
+            background-color: var(--primary);
+            color: #FFF;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .about-box h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--secondary);
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+
+        /* --- LOCALIZAÇÃO E CONTATO --- */
+        .contact {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--primary);
+        }
+
+        .section-title p {
+            color: var(--gray-text);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .info-item i {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            background-color: #FFF3EB;
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        .info-item h4 {
+            font-size: 1.1rem;
+            color: var(--primary);
+        }
+
+        .info-item p {
+            color: var(--gray-text);
+        }
+
+        .map-placeholder {
+            width: 100%;
+            height: 100%;
+            min-height: 300px;
+            background-color: #e9ecef;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #ddd;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--primary);
+            color: var(--light-text);
+            padding: 40px 0 20px;
+            font-size: 0.9rem;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            color: rgba(255,255,255,0.6);
+            font-size: 0.8rem;
+        }
+
+        /* --- RESPONSIVIDADE --- */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                gap: 15px;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .about-content, .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .services {
+                margin-top: -30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="container navbar">
+            <div class="logo">
+                <i class="fa-solid fa-helmet-safety"></i>
+                <div class="logo-text">
+                    <h1>FORNECEDORA FAUMAR</h1>
+                    <span>Materiais de Construção</span>
+                </div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#servicos">Serviços & Produtos</a></li>
+                <li><a href="#sobre">A Empresa</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+            <a href="#contato" class="btn-header">Fazer Orçamento</a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container hero-content">
+            <span class="badge-years">+49 Anos de Tradição</span>
+            <h2>Soluções completas para sua obra, do básico ao acabamento.</h2>
+            <p>Tradição, agilidade na entrega e a melhor seleção de materiais para construção e reforma em São Gonçalo e região.</p>
+            <div class="hero-buttons">
+                <a href="#servicos" class="btn-primary">Ver Nossos Produtos</a>
+                <a href="#contato" class="btn-secondary">Falar Conosco</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- TOP-SERVICES SECTION (Tópicos dos Principais Serviços) -->
+    <section id="servicos" class="services">
+        <div class="container">
+            <div class="services-grid">
+                
+                <div class="service-card">
+                    <div class="icon"><i class="fa-solid fa-cubes"></i></div>
+                    <h3>Material Básico</h3>
+                    <p>Areia, pedra, cimento, tijolos e blocos de alta qualidade para garantir a estrutura ideal do seu projeto.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="icon"><i class="fa-solid fa-faucet-drip"></i></div>
+                    <h3>Hidráulica & Elétrica</h3>
+                    <p>Tubos, conexões, fiação, disjuntores e acessórios para instalações seguras e eficientes.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="icon"><i class="fa-solid fa-paint-roller"></i></div>
+                    <h3>Acabamentos & Pintura</h3>
+                    <p>Variedade em tintas, impermeabilizantes, argamassas e ferramentas para um acabamento impecável.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="icon"><i class="fa-solid fa-truck-fast"></i></div>
+                    <h3>Entrega Rápida</h3>
+                    <p>Logística eficiente para entregar seus materiais diretamente no canteiro de obras no prazo certo.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SOBRE A EMPRESA -->
+    <section id="sobre" class="about">
+        <div class="container about-content">
+            <div class="about-text">
+                <h2>Tradição e Qualidade em São Gonçalo</h2>
+                <p>A <strong>Faumar Materiais de Construção LTDA</strong> atua no mercado desde 1976, oferecendo confiabilidade, atendimento personalizado e os melhores preços para construtores, reformadores e empresas da região.</p>
+                <p>Nossos anos de experiência nos consolidaram como referência no setor, fornecendo soluções do início ao fim de qualquer projeto de construção civil.</p>
+                
+                <ul class="about-features">
+                    <li><i class="fa-solid fa-circle-check"></i> Atendimento técnico especializado</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Parceria com as melhores marcas do mercado</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Condições especiais para compras no atacado</li>
+                </ul>
+            </div>
+
+            <div class="about-box">
+                <h3>Informações da Empresa</h3>
+                <p style="margin-bottom: 10px;"><strong>Razão Social:</strong> Faumar Materiais de Construcao LTDA</p>
+                <p style="margin-bottom: 10px;"><strong>CNPJ:</strong> 29.562.998/0001-08</p>
+                <p style="margin-bottom: 10px;"><strong>Inscrição Estadual:</strong> 80.098.02-2 (RJ)</p>
+                <p style="margin-bottom: 10px;"><strong>Situação Cadastral:</strong> Ativa</p>
+                <p><strong>Fundação:</strong> Novembro de 1976</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- LOCALIZAÇÃO E CONTATO -->
+    <section id="contato" class="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Fale Conosco e Faça seu Pedido</h2>
+                <p>Estamos prontos para atender você. Visite nossa loja ou entre em contato.</p>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="info-item">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <div>
+                            <h4>Endereço</h4>
+                            <p>Rua Dr Getulio Vargas, 2060<br>Santa Catarina - São Gonçalo / RJ<br>CEP: 24430-380</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <i class="fa-solid fa-id-card"></i>
+                        <div>
+                            <h4>Dados de Correspondência</h4>
+                            <p>Fornecedora Faumar Faumar Materiais de Construcao LTDA<br>São Gonçalo - RJ</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <i class="fa-solid fa-clock"></i>
+                        <div>
+                            <h4>Horário de Atendimento</h4>
+                            <p>Segunda a Sexta: 07:30 às 17:30<br>Sábado: 07:30 às 12:30</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="map-placeholder">
+                    <!-- Substitua o iframe abaixo pelo mapa real do Google Maps se desejar -->
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3677.214811195328!2d-43.056024!3d-22.831592!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x99990881f185c1%3A0x2a3e5bfbc7e5845!2sR.%20Dr.%20Get%C3%BAlio%20Vargas%2C%202060%20-%20Santa%20Catarina%2C%20S%C3%A3o%20Gon%C3%A7alo%20-%20RJ%2C%2024430-380!5e0!3m2!1spt-BR!2sbr!4v1600000000000!5m2!1spt-BR!2sbr" width="100%" height="100%" style="border:0; border-radius: 8px;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="logo">
+                    <i class="fa-solid fa-helmet-safety" style="color: var(--secondary);"></i>
+                    <div class="logo-text">
+                        <h1 style="color: #FFF;">FORNECEDORA FAUMAR</h1>
+                        <span style="color: rgba(255,255,255,0.7);">CNPJ: 29.562.998/0001-08</span>
+                    </div>
+                </div>
+                <div>
+                    <p>Atendendo São Gonçalo e Região com excelência desde 1976.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; Faumar Materiais de Construcao LTDA. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
